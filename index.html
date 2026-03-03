@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>입주예정자협의회 플랫폼 — 사이트 전환 상세 기획서</title>
+  <style>
+    :root {
+      --black: #111;
+      --mid: #555;
+      --light: #888;
+      --border: #e0e0e0;
+      --bg-header: #f0f0f0;
+      --teal: #0d6e6e;
+      --page: 920px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--black);
+      background: #fff;
+      padding: 52px 24px 100px;
+    }
+    .wrap { max-width: var(--page); margin: 0 auto; }
+
+    /* 헤더 */
+    .doc-header { margin-bottom: 56px; }
+    .kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--light); margin-bottom: 14px; }
+    h1 { font-size: 27px; font-weight: 900; line-height: 1.3; margin-bottom: 10px; }
+    .meta { font-size: 13px; color: var(--light); }
+    .meta span { margin-right: 20px; }
+
+    /* 목차 */
+    .toc { border: 1.5px solid var(--black); padding: 22px 28px; margin-bottom: 56px; }
+    .toc-title { font-weight: 800; margin-bottom: 12px; font-size: 13px; letter-spacing: .06em; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin-bottom: 5px; font-size: 13.5px; }
+    .toc a { color: var(--black); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    /* 섹션 */
+    section { margin-bottom: 60px; }
+    h2 { font-size: 20px; font-weight: 900; padding-bottom: 10px; border-bottom: 2.5px solid var(--black); margin-bottom: 24px; }
+    h3 { font-size: 15.5px; font-weight: 800; margin-top: 30px; margin-bottom: 12px; }
+    h4 { font-size: 14px; font-weight: 700; margin-top: 20px; margin-bottom: 8px; color: var(--mid); }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 16px; }
+    li { margin-bottom: 6px; }
+    code { font-family: 'Menlo','Courier New',monospace; font-size: 12.5px; background: #f4f4f4; padding: 1px 6px; border-radius: 3px; }
+
+    /* 표 */
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13.5px; }
+    th { background: var(--bg-header); color: var(--black); font-weight: 700; text-align: left; padding: 10px 14px; }
+    td { background: #fff; padding: 10px 14px; vertical-align: top; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+
+    /* 비교 박스 */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 28px; border: 1.5px solid var(--black); }
+    .compare-col { padding: 18px 20px; }
+    .compare-col:first-child { border-right: 1.5px solid var(--black); }
+    .compare-label { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--light); margin-bottom: 10px; }
+    .compare-col.new-col .compare-label { color: var(--teal); }
+    .compare-col ul { padding-left: 16px; }
+    .compare-col li { font-size: 13.5px; margin-bottom: 5px; }
+
+    /* 콜아웃 */
+    .callout { border-left: 4px solid var(--black); background: #fafafa; padding: 14px 20px; margin-bottom: 20px; font-size: 13.5px; }
+    .callout.warn { border-left-color: #c0392b; }
+    .callout strong { display: block; margin-bottom: 4px; font-size: 14px; }
+
+    /* 컴포넌트 박스 */
+    .component-box {
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .component-title { font-weight: 800; font-size: 14.5px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .component-grid { display: grid; grid-template-columns: 140px 1fr; gap: 0; font-size: 13px; }
+    .comp-label { font-weight: 700; padding: 7px 0; color: var(--mid); border-bottom: 1px solid #f0f0f0; }
+    .comp-val { padding: 7px 0 7px 16px; border-bottom: 1px solid #f0f0f0; }
+    .comp-label:last-of-type, .comp-val:last-of-type { border-bottom: none; }
+
+    /* 플로우 */
+    .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 16px 0 24px; }
+    .fbox { border: 1.5px solid var(--black); padding: 8px 16px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .farrow { font-size: 18px; color: var(--mid); }
+    .fbox.highlight { background: var(--black); color: #fff; }
+
+    /* 색상 팔레트 */
+    .palette { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .swatch { width: 72px; }
+    .swatch-color { height: 44px; border: 1px solid var(--border); }
+    .swatch-label { font-size: 11px; margin-top: 4px; font-family: 'Menlo','Courier New',monospace; }
+
+    /* 와이어프레임 섹션 */
+    .wireframe { border: 2px dashed var(--border); padding: 0; margin-bottom: 24px; background: #fafafa; }
+    .wf-header { background: var(--bg-header); padding: 8px 16px; font-size: 12px; font-weight: 700; letter-spacing: .06em; border-bottom: 1px solid var(--border); }
+    .wf-body { padding: 16px; font-size: 12.5px; }
+    .wf-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+    .wf-block { border: 1px solid #ccc; background: #fff; padding: 6px 10px; font-size: 11.5px; text-align: center; }
+    .wf-block.dark { background: #2c3e50; color: #fff; border-color: #2c3e50; }
+    .wf-block.teal { background: #0d6e6e; color: #fff; border-color: #0d6e6e; }
+    .wf-block.gray { background: #e0e0e0; border-color: #ccc; }
+    .wf-block.fill { flex: 1; }
+    .wf-separator { height: 1px; background: var(--border); margin: 10px 0; }
+
+    /* 태그 */
+    .tag { display: inline-block; border: 1px solid var(--black); font-size: 11px; font-weight: 700; padding: 2px 8px; margin-right: 6px; margin-bottom: 4px; letter-spacing: .04em; }
+    .tag.new { background: var(--black); color: #fff; }
+
+    /* 숫자 강조 */
+    .num-badge { display: inline-block; width: 24px; height: 24px; background: var(--black); color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 24px; border-radius: 50%; margin-right: 8px; flex-shrink: 0; }
+
+    /* 우선순위 */
+    .priority { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border: 1px solid; }
+    .p1 { border-color: #c0392b; color: #c0392b; }
+    .p2 { border-color: #e67e22; color: #e67e22; }
+    .p3 { border-color: #888; color: #888; }
+
+    footer.doc-footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--light); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-header">
+    <div class="kicker">법무법인 더 에이치 황해 — 집단등기팀 사이트 전환 명세</div>
+    <h1>classaction.lawfirmthe-h.com<br>→ 입주예정자협의회 AI 법률지원 플랫폼<br>상세 전환 기획서</h1>
+    <div class="meta">
+      <span>작성일: 2026. 03. 03</span>
+      <span>버전: v1.0</span>
+      <span>기준 사이트: classaction.lawfirmthe-h.com</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="toc-title">목차</div>
+    <ol>
+      <li><a href="#s1">기존 사이트 구조 완전 해부</a></li>
+      <li><a href="#s2">디자인 시스템 — 유지할 것 / 바꿀 것</a></li>
+      <li><a href="#s3">전체 페이지 구조 대비표</a></li>
+      <li><a href="#s4">헤더 · 네비게이션 전환 명세</a></li>
+      <li><a href="#s5">메인 히어로 슬라이더 전환 명세</a></li>
+      <li><a href="#s6">섹션 1 — 단지 현황 & 공지 (집단소송 카드 대체)</a></li>
+      <li><a href="#s7">섹션 2 — 입주 법률 정보 (뉴스 대체)</a></li>
+      <li><a href="#s8">섹션 3 — AI 법률 상담 <span class="tag new">신규</span></a></li>
+      <li><a href="#s9">섹션 4 — 미디어 소식 전환 (빠른 가이드)</a></li>
+      <li><a href="#s10">집단등기 신청 페이지 (franchise 상세 대체)</a></li>
+      <li><a href="#s11">AI 상담 & FAQ 페이지 (faq 대체)</a></li>
+      <li><a href="#s12">신규 페이지 — 집단등기 비용 계산기</a></li>
+      <li><a href="#s13">신규 페이지 — 담당 단지 현황</a></li>
+      <li><a href="#s14">팝업 모달 전환 명세</a></li>
+      <li><a href="#s15">플로팅 버튼 & 공통 요소</a></li>
+      <li><a href="#s16">AI 챗봇 기술 명세</a></li>
+      <li><a href="#s17">URL 구조 및 라우팅 설계</a></li>
+      <li><a href="#s18">개발 우선순위 & 스프린트 계획</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section id="s1">
+    <h2>1. 기존 사이트 구조 완전 해부</h2>
+    <p>classaction.lawfirmthe-h.com을 직접 열어서 스냅샷과 소스 분석을 통해 확인한 전체 구조다.</p>
+
+    <h3>전체 레이아웃 구성 (메인 페이지)</h3>
+    <div class="wireframe">
+      <div class="wf-header">메인 페이지 — 현재 구조</div>
+      <div class="wf-body">
+        <div class="wf-row">
+          <div class="wf-block dark" style="width:100%;text-align:left;padding:10px 14px;">
+            HEADER: 법무법인 더 에이치 황해 / 집단소송센터 &nbsp;|&nbsp; [법무법인 더 에이치 황해] [문의하기] [자주 묻는 질문]
+          </div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-block gray fill" style="height:280px;line-height:280px;">HERO SLIDER (좌측 전체 너비) — 6개 소송 슬라이드</div>
+          <div class="wf-block" style="width:220px;height:280px;line-height:1.6;vertical-align:middle;display:flex;flex-direction:column;gap:6px;justify-content:center;">
+            <div class="wf-block dark" style="font-size:11px;">가맹계약 진단하기</div>
+            <div class="wf-block" style="font-size:11px;">대법원 판례 확인하기 →</div>
+            <div class="wf-block" style="font-size:11px;">집단소송 FAQ →</div>
+          </div>
+        </div>
+        <div class="wf-row" style="background:#f9f9f9;padding:14px;margin:0 -16px;">
+          <div style="width:100%">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">집단소송 및 신문고 (탭: 전체/집단소송/신문고)</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              <div class="wf-block" style="height:90px;font-size:11px;">썸네일<br/>카테고리<br/>제목<br/>진행중</div>
+              <div class="wf-block" style="height:90px;font-size:11px;">썸네일<br/>카테고리<br/>제목<br/>참여자 72,188명</div>
+              <div class="wf-block" style="height:90px;font-size:11px;">썸네일<br/>카테고리<br/>제목<br/>참여자 18,856명</div>
+              <div class="wf-block" style="height:90px;font-size:11px;">썸네일<br/>카테고리<br/>제목<br/>진행완료</div>
+            </div>
+          </div>
+        </div>
+        <div class="wf-row" style="padding:14px;margin:0 -16px;">
+          <div style="width:100%">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">최신 뉴스소식 (탭: 전체/차액가맹금/쿠팡/SKT)</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              <div class="wf-block" style="height:80px;font-size:11px;">이미지<br/>카테고리<br/>제목<br/>날짜</div>
+              <div class="wf-block" style="height:80px;font-size:11px;">이미지<br/>카테고리<br/>제목<br/>날짜</div>
+              <div class="wf-block" style="height:80px;font-size:11px;">이미지<br/>카테고리<br/>제목<br/>날짜</div>
+              <div class="wf-block" style="height:80px;font-size:11px;">이미지<br/>카테고리<br/>제목<br/>날짜</div>
+            </div>
+          </div>
+        </div>
+        <div class="wf-row" style="background:#f9f9f9;padding:14px;margin:0 -16px;">
+          <div style="width:100%">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">미디어 소식 (블로그/인스타 링크 카드 6개)</div>
+            <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;">
+              <div class="wf-block gray" style="height:60px;font-size:10px;">[쿠팡]<br/>사건파악</div>
+              <div class="wf-block gray" style="height:60px;font-size:10px;">[쿠팡]<br/>안내사항</div>
+              <div class="wf-block gray" style="height:60px;font-size:10px;">[쿠팡]<br/>참여방법</div>
+              <div class="wf-block gray" style="height:60px;font-size:10px;">[쿠팡]<br/>FAQ</div>
+              <div class="wf-block gray" style="height:60px;font-size:10px;">[차액]<br/>핵심정리</div>
+              <div class="wf-block gray" style="height:60px;font-size:10px;">[차액]<br/>FAQ</div>
+            </div>
+          </div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-block dark" style="width:100%;text-align:center;padding:12px;">
+            FOOTER: 주소 | 사업자번호 | 전화 | SNS (카카오/블로그/인스타)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>기존 페이지 목록</h3>
+    <table>
+      <thead><tr><th>URL</th><th>페이지 명</th><th>주요 콘텐츠</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>메인</td><td>히어로 슬라이더, 소송 카드, 뉴스, 미디어</td></tr>
+        <tr><td><code>/lawsuit/franchise</code></td><td>차액가맹금 소송</td><td>소송 상세 + 퀵 메뉴 사이드바</td></tr>
+        <tr><td><code>/lawsuit/franchise/precedent</code></td><td>대법원 판례</td><td>판례 확인</td></tr>
+        <tr><td><code>/faq</code></td><td>FAQ 목록</td><td>소송별 FAQ 목록</td></tr>
+        <tr><td><code>/faq/1</code></td><td>차액가맹금 FAQ</td><td>Q1~Q8, 다른 소송 안내</td></tr>
+        <tr><td><code>/faq/2</code></td><td>쿠팡 FAQ</td><td>쿠팡 소송 FAQ</td></tr>
+        <tr><td><code>/faq/3</code></td><td>SKT FAQ</td><td>SKT 소송 FAQ</td></tr>
+      </tbody>
+    </table>
+
+    <h3>기존 주요 기능 목록</h3>
+    <ul>
+      <li><strong>히어로 슬라이더</strong>: 6개 소송 자동 슬라이드, 이전/다음/재생/정지 컨트롤, 현재/전체 카운터</li>
+      <li><strong>집단소송 카드</strong>: 탭 전환 (전체/집단소송/신문고), "현재 참여자" 실시간 카운터</li>
+      <li><strong>뉴스 카드</strong>: 탭 전환 (전체/차액가맹금/쿠팡/SKT), 슬라이드 페이지네이션</li>
+      <li><strong>미디어 소식</strong>: 외부 SNS/블로그 링크 (블로그, 인스타그램)</li>
+      <li><strong>FAQ 페이지</strong>: Q&A 아코디언 또는 펼침 형태</li>
+      <li><strong>신청 폼</strong>: <code>#contract-form</code> 앵커로 스크롤, 이름/연락처/브랜드/지점명 입력</li>
+      <li><strong>팝업 모달</strong>: 진입 시 자동 노출, "하루동안 안보기" + "닫기" 기능</li>
+      <li><strong>플로팅 버튼</strong>: 카카오 문의하기 + 페이지 상단 이동</li>
+    </ul>
+  </section>
+
+  <!-- S2 -->
+  <section id="s2">
+    <h2>2. 디자인 시스템 — 유지할 것 / 바꿀 것</h2>
+
+    <h3>색상 팔레트 — 기존 분석 결과</h3>
+    <div class="palette">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#2c3e50;"></div>
+        <div class="swatch-label">#2C3E50<br>Primary CTA</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1a1a1a;"></div>
+        <div class="swatch-label">#1A1A1A<br>타이틀 텍스트</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#333333;"></div>
+        <div class="swatch-label">#333333<br>본문 텍스트</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#888888;"></div>
+        <div class="swatch-label">#888888<br>서브 텍스트</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#f0f0f0;border:1px solid #ddd"></div>
+        <div class="swatch-label">#F0F0F0<br>섹션 BG</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#ffffff;border:1px solid #ddd"></div>
+        <div class="swatch-label">#FFFFFF<br>카드 BG</div>
+      </div>
+    </div>
+
+    <h3>버튼 스타일 기준 (기존 → 그대로 유지)</h3>
+    <table>
+      <thead><tr><th>구분</th><th>스타일</th><th>사용처</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Primary (Pill)</strong></td>
+          <td>background: <code>#2C3E50</code>, color: white, border-radius: 28px, padding: 12px 32px</td>
+          <td>메인 CTA (집단등기 신청하기, 전체보기)</td>
+        </tr>
+        <tr>
+          <td><strong>Primary (Rect)</strong></td>
+          <td>background: <code>#2C3E50</code>, color: white, border-radius: 8px, padding: 10px 20px</td>
+          <td>페이지 내 버튼 (목록으로, 신청하기)</td>
+        </tr>
+        <tr>
+          <td><strong>Secondary</strong></td>
+          <td>background: white, border: 1px solid <code>#CCC</code>, color: <code>#333</code>, border-radius: 8px</td>
+          <td>보조 액션 (닫기, 돌아가기)</td>
+        </tr>
+        <tr>
+          <td><strong>Link</strong></td>
+          <td>텍스트만, 밑줄 없음, color: <code>#333</code></td>
+          <td>네비, 퀵메뉴 바로가기</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>변경 사항 대비표</h3>
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-label">기존 (차액가맹금 집단소송)</div>
+        <ul>
+          <li>브랜드: 집단소송센터</li>
+          <li>카테고리: 차액가맹금/쿠팡/SKT</li>
+          <li>색상: #2C3E50 다크 네이비</li>
+          <li>히어로 이미지: 가맹점 외부 이미지</li>
+          <li>CTA: 가맹계약 진단하기</li>
+          <li>카운터: 현재 참여자 수</li>
+          <li>FAQ: 소송별 Q&A</li>
+          <li>신청폼: 가맹점주 정보</li>
+        </ul>
+      </div>
+      <div class="compare-col new-col">
+        <div class="compare-label">변경 (입주예정자 법률지원)</div>
+        <ul>
+          <li>브랜드: 입주예정자 법률지원센터</li>
+          <li>카테고리: 집단등기/잔금대출/하자/분양권</li>
+          <li>색상: #2C3E50 유지 (일관성)</li>
+          <li>히어로 이미지: 신축 아파트 단지 이미지</li>
+          <li>CTA: 집단등기 신청하기 / AI 법률 상담</li>
+          <li>카운터: 담당 단지 수 + 완료 세대 수</li>
+          <li>FAQ: 등기/대출/하자 Q&A + AI 챗봇</li>
+          <li>신청폼: 아파트 단지 정보</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>디자인 유지 원칙</strong>
+      레이아웃 구조(헤더/슬라이더/카드 섹션/뉴스/미디어/푸터)와 컴포넌트 스타일(카드, 버튼, 태그, 팝업)은 100% 동일하게 유지. 색상 팔레트도 유지. <strong>텍스트, 이미지, 카테고리, 기능만 입예협에 맞게 교체.</strong> 추가되는 것은 AI 상담 섹션(섹션 3)과 집단등기 비용 계산기뿐이다.
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section id="s3">
+    <h2>3. 전체 페이지 구조 대비표</h2>
+
+    <table>
+      <thead>
+        <tr><th>영역</th><th>기존</th><th>→ 변경</th><th>작업 유형</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Header</strong></td>
+          <td>집단소송센터 / [황해] [문의하기] [자주묻는질문]</td>
+          <td>입주예정자 법률지원센터 / [황해] [문의하기] [AI 법률 상담] [집단등기 신청]</td>
+          <td><span class="priority p2">수정</span></td>
+        </tr>
+        <tr>
+          <td><strong>히어로 슬라이더</strong></td>
+          <td>6개 소송 슬라이드 (차액가맹금/쿠팡/SKT/코로나/포항/하자)</td>
+          <td>5개 서비스 슬라이드 (집단등기/AI상담/잔금대출/사전점검/하자소송)</td>
+          <td><span class="priority p1">교체</span></td>
+        </tr>
+        <tr>
+          <td><strong>우측 퀵메뉴</strong></td>
+          <td>가맹계약 진단하기 / 대법원 판례 / FAQ</td>
+          <td>집단등기 신청하기 / 비용 계산기 / AI 법률 상담</td>
+          <td><span class="priority p1">교체</span></td>
+        </tr>
+        <tr>
+          <td><strong>섹션1 카드</strong></td>
+          <td>집단소송 및 신문고 (탭: 전체/집단소송/신문고)</td>
+          <td>담당 단지 현황 (탭: 전체/모집중/진행중/완료)</td>
+          <td><span class="priority p1">교체</span></td>
+        </tr>
+        <tr>
+          <td><strong>섹션2 뉴스</strong></td>
+          <td>최신 뉴스소식 (탭: 전체/차액가맹금/쿠팡/SKT)</td>
+          <td>입주 법률 정보 (탭: 전체/집단등기/잔금대출/하자/분양권)</td>
+          <td><span class="priority p2">수정</span></td>
+        </tr>
+        <tr>
+          <td><strong>섹션3</strong></td>
+          <td>(없음)</td>
+          <td>AI 법률 상담 챗봇 임베드 섹션 <span class="tag new">신규</span></td>
+          <td><span class="priority p1">신규</span></td>
+        </tr>
+        <tr>
+          <td><strong>섹션4 미디어</strong></td>
+          <td>미디어 소식 (블로그/인스타 링크)</td>
+          <td>입주 가이드 콘텐츠 (등기 가이드/대출 가이드/하자 체크리스트/계산기)</td>
+          <td><span class="priority p2">수정</span></td>
+        </tr>
+        <tr>
+          <td><strong>lawsuit/franchise</strong></td>
+          <td>차액가맹금 집단소송 상세</td>
+          <td>집단등기 신청 페이지 + 등기 비용 계산기</td>
+          <td><span class="priority p1">교체</span></td>
+        </tr>
+        <tr>
+          <td><strong>faq/1</strong></td>
+          <td>차액가맹금 FAQ (Q1~Q8)</td>
+          <td>집단등기 AI 상담 & FAQ (AI 챗봇 + Q&A)</td>
+          <td><span class="priority p1">교체</span></td>
+        </tr>
+        <tr>
+          <td><strong>신규: /register</strong></td>
+          <td>(없음)</td>
+          <td>집단등기 온라인 접수 폼 <span class="tag new">신규</span></td>
+          <td><span class="priority p1">신규</span></td>
+        </tr>
+        <tr>
+          <td><strong>신규: /calculator</strong></td>
+          <td>(없음)</td>
+          <td>집단등기 비용 계산기 <span class="tag new">신규</span></td>
+          <td><span class="priority p1">신규</span></td>
+        </tr>
+        <tr>
+          <td><strong>신규: /districts</strong></td>
+          <td>(없음)</td>
+          <td>담당 단지 전체 목록 <span class="tag new">신규</span></td>
+          <td><span class="priority p2">신규</span></td>
+        </tr>
+        <tr>
+          <td><strong>팝업 모달</strong></td>
+          <td>차액가맹금 신청하기</td>
+          <td>집단등기 단지 모집 공지</td>
+          <td><span class="priority p2">수정</span></td>
+        </tr>
+        <tr>
+          <td><strong>플로팅 버튼</strong></td>
+          <td>카카오 문의하기 + 상단 이동</td>
+          <td>AI 법률 상담 시작 + 카카오 문의하기 + 상단 이동</td>
+          <td><span class="priority p2">수정</span></td>
+        </tr>
+        <tr>
+          <td><strong>Footer</strong></td>
+          <td>주소/사업자/전화/SNS</td>
+          <td>동일 (변경 없음)</td>
+          <td><span class="priority p3">유지</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- S4 -->
+  <section id="s4">
+    <h2>4. 헤더 · 네비게이션 전환 명세</h2>
+
+    <div class="component-box">
+      <div class="component-title">헤더 컴포넌트 상세</div>
+      <div class="component-grid">
+        <div class="comp-label">높이/색상</div>
+        <div class="comp-val">높이 56~64px, 배경 #FFFFFF, 하단 보더 없음 — <strong>기존과 동일</strong></div>
+        <div class="comp-label">좌측 로고</div>
+        <div class="comp-val">2줄 구조 유지<br>
+          ① 상단: <code>"법무법인 더 에이치 황해"</code> → <strong>동일</strong><br>
+          ② 하단: <code>"집단소송센터"</code> → <code>"입주예정자 법률지원센터"</code> 로 변경</div>
+        <div class="comp-label">우측 네비</div>
+        <div class="comp-val">기존: [법무법인 더 에이치 황해] [문의하기] [자주 묻는 질문]<br>
+          변경: [법무법인 더 에이치 황해] [집단등기 신청] [AI 법률 상담] [문의하기]<br>
+          <em>→ "자주 묻는 질문" → "AI 법률 상담" (/ai-consult)으로 라벨 + URL 변경<br>
+          → "집단등기 신청" 항목 추가 (/register)</em></div>
+        <div class="comp-label">고정(sticky)</div>
+        <div class="comp-val">스크롤 시 상단 고정 유지 — <strong>기존과 동일</strong></div>
+        <div class="comp-label">모바일</div>
+        <div class="comp-val">햄버거 메뉴 존재 여부 확인 필요. 기존 반응형 처리 그대로 유지하되 메뉴 항목 텍스트만 교체</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 -->
+  <section id="s5">
+    <h2>5. 메인 히어로 슬라이더 전환 명세</h2>
+
+    <h3>슬라이더 구조 — 기존 유지 / 콘텐츠만 교체</h3>
+    <p>기존 슬라이더는 <strong>좌측 전체 배경 이미지 슬라이드 + 우측 퀵 액션 카드 패널</strong> 구조다. 이 구조를 그대로 유지하고 콘텐츠만 교체한다.</p>
+
+    <h3>슬라이드 5개 콘텐츠 명세</h3>
+
+    <div class="component-box">
+      <div class="component-title">Slide 1 — 집단등기 신청 모집 (메인 슬라이드)</div>
+      <div class="component-grid">
+        <div class="comp-label">배경 이미지</div>
+        <div class="comp-val">신축 아파트 단지 외관 (야간 또는 저녁 조명, 고급스러운 느낌). 기존 가맹점 이미지와 동일 어두운 분위기 유지</div>
+        <div class="comp-label">상태 뱃지</div>
+        <div class="comp-val"><code>[모집중]</code> — 기존 "대법원 판결확정" 위치. 배경 #2C3E50, 흰 텍스트</div>
+        <div class="comp-label">H2 타이틀</div>
+        <div class="comp-val">예시: <code>"[모집중] ○○아파트 집단등기"</code> (단지명 변수로 CMS 관리)</div>
+        <div class="comp-label">H1 (숨김)</div>
+        <div class="comp-val">SEO용 h1: 동일 텍스트 (기존 구조 동일)</div>
+        <div class="comp-label">부제</div>
+        <div class="comp-val">"입주예정자들의 집단 소유권이전등기, 더 빠르고 저렴하게 완료합니다."</div>
+      </div>
+    </div>
+
+    <div class="component-box">
+      <div class="component-title">Slide 2 — AI 법률 상담</div>
+      <div class="component-grid">
+        <div class="comp-label">배경 이미지</div>
+        <div class="comp-val">스마트폰으로 채팅하는 이미지 또는 아파트 로비 이미지 (어두운 톤)</div>
+        <div class="comp-label">상태 뱃지</div>
+        <div class="comp-val"><code>[24시간 운영]</code></div>
+        <div class="comp-label">H2 타이틀</div>
+        <div class="comp-val">"AI 법률 상담 — 집단등기·잔금대출·하자 질문에 즉시 답변"</div>
+        <div class="comp-label">부제</div>
+        <div class="comp-val">"밤 11시 카페 글에 올린 질문, 변호사 확인 전 AI가 먼저 답합니다."</div>
+      </div>
+    </div>
+
+    <div class="component-box">
+      <div class="component-title">Slide 3 — 잔금대출 은행 섭외</div>
+      <div class="component-grid">
+        <div class="comp-label">배경 이미지</div>
+        <div class="comp-val">은행 건물 또는 계약서 서명 이미지</div>
+        <div class="comp-label">상태 뱃지</div>
+        <div class="comp-val"><code>[무료 지원]</code></div>
+        <div class="comp-label">H2 타이틀</div>
+        <div class="comp-val">"가장 유리한 잔금대출 은행, 로펌이 직접 협상합니다"</div>
+        <div class="comp-label">부제</div>
+        <div class="comp-val">"집단대출 협상으로 금리 인하 + 한도 확대. 개별 대출보다 조건이 좋습니다."</div>
+      </div>
+    </div>
+
+    <div class="component-box">
+      <div class="component-title">Slide 4 — 사전점검 하자 가이드</div>
+      <div class="component-grid">
+        <div class="comp-label">배경 이미지</div>
+        <div class="comp-val">아파트 내부 인테리어 또는 현장 점검 이미지</div>
+        <div class="comp-label">상태 뱃지</div>
+        <div class="comp-val"><code>[무료 제공]</code></div>
+        <div class="comp-label">H2 타이틀</div>
+        <div class="comp-val">"전문 변호사가 작성한 사전점검 하자 체크리스트"</div>
+        <div class="comp-label">부제</div>
+        <div class="comp-val">"입주 전 빠뜨리기 쉬운 하자 유형 52가지. PDF로 무료 제공합니다."</div>
+      </div>
+    </div>
+
+    <div class="component-box">
+      <div class="component-title">Slide 5 — 하자소송 연계</div>
+      <div class="component-grid">
+        <div class="comp-label">배경 이미지</div>
+        <div class="comp-val">아파트 하자 (균열/누수 등) 이미지 또는 법원 이미지</div>
+        <div class="comp-label">상태 뱃지</div>
+        <div class="comp-val"><code>[접수중]</code></div>
+        <div class="comp-label">H2 타이틀</div>
+        <div class="comp-val">"아파트 하자소송 — 집단등기 완료 단지 입주민 전용 할인"</div>
+        <div class="comp-label">부제</div>
+        <div class="comp-val">"집단등기 완료 단지는 하자소송 착수비 면제 혜택이 적용됩니다."</div>
+      </div>
+    </div>
+
+    <h3>우측 퀵 액션 카드 패널 변경</h3>
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-label">기존 퀵 액션</div>
+        <ul>
+          <li>가맹계약 진단하기 (메인 버튼, #2C3E50)</li>
+          <li>대법원 판례 확인하기 → 바로가기</li>
+          <li>집단소송 FAQ → 바로가기</li>
+        </ul>
+      </div>
+      <div class="compare-col new-col">
+        <div class="compare-label">변경 퀵 액션</div>
+        <ul>
+          <li><strong>집단등기 신청하기</strong> (메인 버튼, #2C3E50) → /register</li>
+          <li>AI 법률 상담 시작 → 바로가기 → /ai-consult</li>
+          <li>등기 비용 계산기 → 바로가기 → /calculator</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>슬라이드 CMS 관리 권장</strong>
+      단지명·상태·이미지를 CMS(어드민 또는 JSON 파일)로 관리해야 한다. 담당 단지가 교체될 때마다 개발자 없이 업데이트할 수 있어야 한다.
+    </div>
+  </section>
+
+  <!-- S6 -->
+  <section id="s6">
+    <h2>6. 섹션 1 — 담당 단지 현황 (집단소송 카드 대체)</h2>
+
+    <h3>섹션 헤딩 변경</h3>
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-label">기존</div>
+        <ul><li>헤딩: "집단소송 및 신문고"</li><li>탭: 전체 / 집단소송 / 신문고</li></ul>
+      </div>
+      <div class="compare-col new-col">
+        <div class="compare-label">변경</div>
+        <ul><li>헤딩: "담당 단지 현황"</li><li>탭: 전체 / 모집중 / 진행중 / 완료</li></ul>
+      </div>
+    </div>
+
+    <h3>카드 컴포넌트 상세 명세</h3>
+    <div class="component-box">
+      <div class="component-title">단지 카드 컴포넌트</div>
+      <div class="component-grid">
+        <div class="comp-label">카드 레이아웃</div>
+        <div class="comp-val">기존과 동일: 썸네일 상단 + 텍스트 하단. 4열 그리드 유지</div>
+        <div class="comp-label">썸네일</div>
+        <div class="comp-val">해당 단지 아파트 외관 사진 (없을 경우 단지명 이니셜 텍스트 플레이스홀더)</div>
+        <div class="comp-label">카테고리 태그</div>
+        <div class="comp-val">기존 "신문고"/"집단소송" → <strong>지역명</strong> (예: "인천 송도", "서울 강동")<br>색상/스타일: 기존과 동일 (#888888 텍스트, 배경 없음)</div>
+        <div class="comp-label">카드 타이틀</div>
+        <div class="comp-val">단지명 (예: "○○ 더샵 아파트") — 기존 소송명 자리</div>
+        <div class="comp-label">상태 표시</div>
+        <div class="comp-val">
+          기존 "현재 참여자: 72,188명" 자리 →<br>
+          모집중: <code>"신청자 : 000세대 / 000세대"</code><br>
+          진행중: <code>"등기 진행중"</code><br>
+          완료: <code>"등기 완료"</code>
+        </div>
+        <div class="comp-label">상태 뱃지</div>
+        <div class="comp-val">
+          <code>모집중</code> → 텍스트 색상 활성 (#2C3E50 또는 teal)<br>
+          <code>진행중</code> → 텍스트 색상 중립 (#333)<br>
+          <code>완료</code> → 텍스트 색상 비활성 (#999)
+        </div>
+        <div class="comp-label">카드 클릭</div>
+        <div class="comp-val">해당 단지 상세 페이지 (/districts/[id]) 이동 또는 모달 팝업으로 단지 정보 + 신청하기 버튼</div>
+        <div class="comp-label">추가 정보</div>
+        <div class="comp-val">카드 호버 시 세대수 + 입주예정일 툴팁 또는 카드 하단 노출</div>
+      </div>
+    </div>
+
+    <h3>"전체보기" 버튼 변경</h3>
+    <p>기존 "전체보기 >" → "전체 단지 현황 >" (/districts) — 버튼 스타일 동일 유지</p>
+
+    <div class="callout">
+      <strong>최소 데이터 요구사항 (단지 카드 1개)</strong>
+      단지명, 지역, 세대수, 입주예정일, 상태(모집중/진행중/완료), 신청자 수, 썸네일 이미지 URL — 이 7개 필드가 있으면 카드 렌더링 가능.
+    </div>
+  </section>
+
+  <!-- S7 -->
+  <section id="s7">
+    <h2>7. 섹션 2 — 입주 법률 정보 (뉴스 섹션 수정)</h2>
+
+    <h3>섹션 헤딩 및 탭 변경</h3>
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-label">기존</div>
+        <ul>
+          <li>헤딩: "최신 뉴스소식"</li>
+          <li>탭: 전체 / 차액가맹금 / 쿠팡 / SKT</li>
+          <li>외부 뉴스 기사 링크</li>
+        </ul>
+      </div>
+      <div class="compare-col new-col">
+        <div class="compare-label">변경</div>
+        <ul>
+          <li>헤딩: "입주 법률 정보"</li>
+          <li>탭: 전체 / 집단등기 / 잔금대출 / 하자 / 분양권</li>
+          <li>블로그 포스트 + 외부 뉴스 혼합</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>카드 콘텐츠 예시</h3>
+    <table>
+      <thead><tr><th>카테고리</th><th>기사/포스트 제목 예시</th><th>출처</th></tr></thead>
+      <tbody>
+        <tr><td>집단등기</td><td>"2026년 집단등기 취득세 계산 방법 완전 정리"</td><td>황해 블로그</td></tr>
+        <tr><td>집단등기</td><td>"법무사 vs 법무법인, 집단등기 어디에 맡겨야 할까"</td><td>황해 블로그</td></tr>
+        <tr><td>잔금대출</td><td>"중도금대출→잔금대출 전환 시 DSR 계산 방법"</td><td>외부 뉴스</td></tr>
+        <tr><td>하자</td><td>"사전점검에서 꼭 확인해야 할 하자 유형 10가지"</td><td>황해 블로그</td></tr>
+        <tr><td>분양권</td><td>"투기과열지구 분양권 전매 제한 기간 한눈에 정리"</td><td>외부 뉴스</td></tr>
+      </tbody>
+    </table>
+
+    <p>카드 컴포넌트 스타일(이미지/카테고리텍스트/제목/날짜)은 기존과 100% 동일. 탭 슬라이드 페이지네이션 컨트롤도 유지.</p>
+  </section>
+
+  <!-- S8 -->
+  <section id="s8">
+    <h2>8. 섹션 3 — AI 법률 상담 <span class="tag new">신규</span></h2>
+
+    <p>기존 사이트에 없는 완전 신규 섹션. "미디어 소식" 섹션 앞에 삽입한다.</p>
+
+    <div class="callout">
+      <strong>위치</strong>: 섹션2(뉴스) 아래, 섹션4(미디어/가이드) 위. 배경색은 기존 섹션2와 섹션4 사이에 #F8F8F8 또는 #2C3E50(다크 배경) 사용해서 시각적 분리.
+    </div>
+
+    <h3>섹션 레이아웃</h3>
+    <div class="wireframe">
+      <div class="wf-header">AI 법률 상담 섹션 — 와이어프레임</div>
+      <div class="wf-body">
+        <div style="text-align:center;margin-bottom:14px;font-size:12px;font-weight:700;">섹션 헤딩: "AI 법률 상담 — 집단등기부터 하자까지 즉시 답변"</div>
+        <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:16px;">
+          <!-- 좌측: 빠른 질문 -->
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">빠른 질문 버튼 (5개)</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="wf-block" style="text-align:left;font-size:11.5px;">💰 집단등기 비용이 얼마나 드나요?</div>
+              <div class="wf-block" style="text-align:left;font-size:11.5px;">🏦 잔금대출 어떻게 전환하나요?</div>
+              <div class="wf-block" style="text-align:left;font-size:11.5px;">🔍 사전점검 하자 어떻게 신고하나요?</div>
+              <div class="wf-block" style="text-align:left;font-size:11.5px;">⏰ 입주 지연 보상 받을 수 있나요?</div>
+              <div class="wf-block" style="text-align:left;font-size:11.5px;">📋 분양권 전매는 언제부터 가능한가요?</div>
+            </div>
+            <div style="margin-top:12px;font-size:11px;color:#888;">+ 직접 질문 입력 →</div>
+          </div>
+          <!-- 우측: 챗봇 UI -->
+          <div>
+            <div class="wf-block gray" style="height:220px;display:flex;flex-direction:column;justify-content:space-between;padding:12px;">
+              <div style="font-size:11px;">
+                <div style="background:#2c3e50;color:white;padding:6px 10px;border-radius:12px 12px 12px 0;display:inline-block;margin-bottom:8px;">
+                  안녕하세요! 아파트 단지명을 알려주시면 더 정확한 안내가 가능합니다.
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:8px;">
+                <div class="wf-block fill" style="font-size:11px;text-align:left;">질문을 입력하세요...</div>
+                <div class="wf-block dark" style="font-size:11px;padding:6px 12px;">전송</div>
+              </div>
+            </div>
+            <div style="margin-top:8px;text-align:right;">
+              <div class="wf-block dark" style="display:inline-block;font-size:11.5px;padding:8px 16px;">
+                변호사에게 직접 문의하기 →
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:10.5px;color:#999;text-align:center;">
+          ※ AI 답변은 일반 법률 정보 제공 목적이며, 개별 사안에 대한 법률 자문이 아닙니다. 구체적인 사안은 담당 변호사 확인을 권장합니다.
+        </div>
+      </div>
+    </div>
+
+    <h3>챗봇 UI 상세 컴포넌트 명세</h3>
+    <div class="component-box">
+      <div class="component-title">AI 챗봇 인터페이스</div>
+      <div class="component-grid">
+        <div class="comp-label">컨테이너</div>
+        <div class="comp-val">최대 너비 680px, border-radius: 12px, border: 1px solid #E0E0E0, background: #FFFFFF</div>
+        <div class="comp-label">챗 헤더</div>
+        <div class="comp-val">배경 #2C3E50, 텍스트 흰색, "더 에이치 AI 법률 상담" 표시, 높이 48px</div>
+        <div class="comp-label">메시지 높이</div>
+        <div class="comp-val">최소 200px, 최대 320px, 오버플로우 스크롤</div>
+        <div class="comp-label">AI 메시지 버블</div>
+        <div class="comp-val">배경 #2C3E50, 텍스트 흰색, border-radius: 12px 12px 12px 0, padding: 10px 14px</div>
+        <div class="comp-label">사용자 버블</div>
+        <div class="comp-val">배경 #F0F0F0, 텍스트 #333, border-radius: 12px 12px 0 12px, padding: 10px 14px, 우측 정렬</div>
+        <div class="comp-label">입력창</div>
+        <div class="comp-val">border: 1px solid #E0E0E0, border-radius: 8px, 높이 44px, 플레이스홀더: "질문을 입력하세요 (예: 집단등기 비용이 얼마예요?)"</div>
+        <div class="comp-label">전송 버튼</div>
+        <div class="comp-val">배경 #2C3E50, 흰 텍스트, border-radius: 8px, "전송" 또는 → 아이콘</div>
+        <div class="comp-label">변호사 연결 버튼</div>
+        <div class="comp-val">AI 메시지 하단에 조건부 노출 (계약해제/소송/분쟁 키워드 감지 시). 버튼 스타일: Secondary 아웃라인, "변호사에게 직접 문의하기 →"</div>
+        <div class="comp-label">카카오 전송</div>
+        <div class="comp-val">대화 내용 하단 "카카오톡으로 받기" 버튼. 클릭 시 전화번호 입력 → 카카오 알림톡 발송</div>
+        <div class="comp-label">단지명 입력</div>
+        <div class="comp-val">첫 메시지 후 "아파트 단지명을 알려주시면 더 정확히 안내해 드릴 수 있어요 🏠" 자동 안내. 단지명 입력 시 해당 담당 변호사 정보 노출</div>
+        <div class="comp-label">면책 문구</div>
+        <div class="comp-val">챗 컨테이너 하단 고정: "AI 답변은 일반 법률 정보 제공 목적이며, 개별 사안에 대한 법률 자문이 아닙니다." — 폰트 11px, 색상 #999</div>
+      </div>
+    </div>
+
+    <h3>빠른 질문 버튼 5개</h3>
+    <table>
+      <thead><tr><th>#</th><th>버튼 텍스트</th><th>자동 입력 메시지</th><th>카테고리</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>💰 집단등기 비용은?</td><td>"집단등기할 때 비용이 얼마나 드나요? 분양가 기준으로 알려주세요."</td><td>집단등기</td></tr>
+        <tr><td>2</td><td>🏦 잔금대출 전환?</td><td>"중도금대출을 잔금대출로 전환하는 방법과 조건이 어떻게 되나요?"</td><td>잔금대출</td></tr>
+        <tr><td>3</td><td>🔍 하자 신고 방법?</td><td>"사전점검에서 하자를 발견했는데 시공사에 어떻게 신고하나요?"</td><td>하자</td></tr>
+        <tr><td>4</td><td>⏰ 입주 지연 보상?</td><td>"아파트 입주가 지연됐는데 손해배상을 받을 수 있나요?"</td><td>분양계약</td></tr>
+        <tr><td>5</td><td>📋 분양권 전매 시기?</td><td>"분양권 전매는 언제부터 가능한가요? 투기과열지구인데요."</td><td>분양권</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- S9 -->
+  <section id="s9">
+    <h2>9. 섹션 4 — 미디어 소식 → 입주 가이드 콘텐츠</h2>
+
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-label">기존 미디어 소식</div>
+        <ul>
+          <li>헤딩: "미디어 소식"</li>
+          <li>6개 카드 (블로그/인스타 링크)</li>
+          <li>카드: 썸네일 + 제목</li>
+          <li>외부 SNS 링크 (새 탭)</li>
+        </ul>
+      </div>
+      <div class="compare-col new-col">
+        <div class="compare-label">변경 가이드 콘텐츠</div>
+        <ul>
+          <li>헤딩: "입주 준비 가이드"</li>
+          <li>6개 카드 (주요 콘텐츠 + 외부 링크)</li>
+          <li>카드: 아이콘 + 제목 + 간단 설명</li>
+          <li>내부 페이지 또는 PDF 다운로드</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>6개 가이드 카드 콘텐츠</h3>
+    <table>
+      <thead><tr><th>#</th><th>카드 제목</th><th>내용</th><th>링크</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>집단등기 절차 가이드</td><td>등기 D-day부터 완료까지 전체 타임라인</td><td>내부 페이지 /guide/registration</td></tr>
+        <tr><td>2</td><td>등기 비용 계산기</td><td>분양가 입력 → 취득세 + 수수료 즉시 계산</td><td>내부 페이지 /calculator</td></tr>
+        <tr><td>3</td><td>잔금대출 비교 가이드</td><td>집단대출 vs 개별 대출 금리/조건 비교</td><td>블로그 포스트 링크</td></tr>
+        <tr><td>4</td><td>사전점검 체크리스트</td><td>하자 유형 52가지 PDF 무료 다운로드</td><td>PDF 다운로드</td></tr>
+        <tr><td>5</td><td>하자담보책임 기간표</td><td>시설 공사 종류별 담보 기간 한눈에 보기</td><td>내부 페이지 /guide/defect</td></tr>
+        <tr><td>6</td><td>분양권 전매 제한 가이드</td><td>투기과열지구/조정지역별 전매 제한 기간</td><td>블로그 포스트 링크</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- S10 -->
+  <section id="s10">
+    <h2>10. 집단등기 신청 페이지 (/register)</h2>
+    <p>기존 <code>/lawsuit/franchise</code> 페이지 구조를 기반으로 교체한다.</p>
+
+    <h3>페이지 레이아웃</h3>
+    <div class="wireframe">
+      <div class="wf-header">/register — 집단등기 신청 페이지</div>
+      <div class="wf-body">
+        <div class="wf-row">
+          <div class="wf-block gray fill" style="height:160px;line-height:160px;">히어로: 신축 아파트 이미지 + 오버레이 + "집단등기 신청" 제목</div>
+          <div style="width:220px;display:flex;flex-direction:column;gap:8px;">
+            <div class="wf-block dark" style="font-size:11px;">집단등기 신청하기</div>
+            <div class="wf-block" style="font-size:11px;">등기 비용 계산기 →</div>
+            <div class="wf-block" style="font-size:11px;">AI 법률 상담 →</div>
+          </div>
+        </div>
+        <div style="padding:16px 0;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:10px;">섹션 1 — 집단등기 절차 (타임라인)</div>
+          <div style="display:flex;gap:8px;">
+            <div class="wf-block" style="flex:1;font-size:11px;">①협의회 계약</div>
+            <div class="wf-block" style="flex:1;font-size:11px;">②서류 수집</div>
+            <div class="wf-block" style="flex:1;font-size:11px;">③등기 신청</div>
+            <div class="wf-block" style="flex:1;font-size:11px;">④등기 완료</div>
+            <div class="wf-block" style="flex:1;font-size:11px;">⑤열람 확인</div>
+          </div>
+        </div>
+        <div style="padding:0 0 16px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:10px;">섹션 2 — 등기 비용 계산기 (인라인)</div>
+          <div class="wf-block gray" style="height:80px;line-height:80px;font-size:11px;">분양가 입력 → 취득세 + 등기 수수료 = 예상 총비용 [계산하기]</div>
+        </div>
+        <div id="contract-form" style="padding:0 0 16px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:10px;">섹션 3 — 신청 폼 (#contract-form)</div>
+          <div class="wf-block gray" style="height:160px;font-size:11px;line-height:1.6;padding:12px;text-align:left;">
+            이름 [입력창] &nbsp;|&nbsp; 연락처 [입력창]<br>
+            아파트 단지명 [입력창]<br>
+            입주 예정일 [날짜 선택]<br>
+            세대수 (예상) [입력창]<br>
+            문의 내용 [텍스트에어리어]<br>
+            [집단등기 신청하기 버튼 — #2C3E50]
+          </div>
+        </div>
+        <div style="padding:0 0 8px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:10px;">섹션 4 — 다른 서비스 안내</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            <div class="wf-block" style="font-size:11px;height:60px;">AI 법률 상담</div>
+            <div class="wf-block" style="font-size:11px;height:60px;">잔금대출 지원</div>
+            <div class="wf-block" style="font-size:11px;height:60px;">하자소송 연계</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>신청 폼 필드 상세</h3>
+    <table>
+      <thead><tr><th>필드명</th><th>타입</th><th>필수</th><th>유효성 검사</th></tr></thead>
+      <tbody>
+        <tr><td>이름</td><td>text</td><td>필수</td><td>2자 이상</td></tr>
+        <tr><td>연락처</td><td>tel</td><td>필수</td><td>010-XXXX-XXXX 형식</td></tr>
+        <tr><td>아파트 단지명</td><td>text</td><td>필수</td><td>2자 이상</td></tr>
+        <tr><td>입주 예정일</td><td>month picker</td><td>권장</td><td>현재 날짜 이후</td></tr>
+        <tr><td>총 세대수</td><td>number</td><td>권장</td><td>양수 정수</td></tr>
+        <tr><td>현재 역할</td><td>select</td><td>선택</td><td>입예협 운영진 / 일반 수분양자 / 기타</td></tr>
+        <tr><td>문의 내용</td><td>textarea</td><td>선택</td><td>최대 500자</td></tr>
+        <tr><td>개인정보 동의</td><td>checkbox</td><td>필수</td><td>체크 필수</td></tr>
+      </tbody>
+    </table>
+
+    <h3>폼 제출 후 처리</h3>
+    <ol>
+      <li>성공 시: 인라인 성공 메시지 노출 ("신청이 완료되었습니다. 담당자가 1~2 영업일 내 연락드립니다.")</li>
+      <li>데이터 저장: 어드민 대시보드 또는 이메일 알림 (담당자: 집단등기팀)</li>
+      <li>자동 확인 문자: 신청자 연락처로 카카오 알림톡 또는 SMS 발송</li>
+    </ol>
+  </section>
+
+  <!-- S11 -->
+  <section id="s11">
+    <h2>11. AI 상담 & FAQ 페이지 (/ai-consult)</h2>
+    <p>기존 <code>/faq/1</code> 페이지 구조 기반. 상단에 AI 챗봇 임베드 + 하단에 카테고리별 FAQ 아코디언.</p>
+
+    <h3>페이지 구조</h3>
+    <div class="wireframe">
+      <div class="wf-header">/ai-consult — AI 법률 상담 & FAQ 페이지</div>
+      <div class="wf-body">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;">상단: 페이지 헤더 (기존 FAQ 헤더 스타일)</div>
+        <div class="wf-block gray" style="height:30px;line-height:30px;font-size:11px;margin-bottom:12px;">뱃지: [AI 상담] &nbsp; 제목: "입주예정자 AI 법률 상담" &nbsp; 날짜 (최근 업데이트)</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;">섹션 1: AI 챗봇 임베드 (전체 너비)</div>
+        <div class="wf-block gray" style="height:280px;line-height:280px;font-size:11px;margin-bottom:16px;">AI 챗봇 인터페이스 (S8과 동일 컴포넌트)</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;">섹션 2: 카테고리별 FAQ (탭 전환)</div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <div class="wf-block dark" style="font-size:11px;">집단등기</div>
+          <div class="wf-block" style="font-size:11px;">잔금대출</div>
+          <div class="wf-block" style="font-size:11px;">하자</div>
+          <div class="wf-block" style="font-size:11px;">분양계약</div>
+          <div class="wf-block" style="font-size:11px;">분양권</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="wf-block" style="text-align:left;font-size:11.5px;padding:10px 14px;">Q1. 집단등기와 개별등기의 차이는 무엇인가요? &nbsp; ▼</div>
+          <div class="wf-block" style="text-align:left;font-size:11.5px;padding:10px 14px;">Q2. 집단등기 비용은 어떻게 계산하나요? &nbsp; ▼</div>
+          <div class="wf-block" style="text-align:left;font-size:11.5px;padding:10px 14px;">Q3. 집단등기 시 필요한 서류는? &nbsp; ▼</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>카테고리별 FAQ 내용</h3>
+    <table>
+      <thead><tr><th>카테고리</th><th>FAQ 항목 (최소)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>집단등기</strong></td>
+          <td>
+            Q1. 집단등기와 개별등기 차이?<br>
+            Q2. 집단등기 비용 계산 방법?<br>
+            Q3. 필요 서류 목록?<br>
+            Q4. 법무사와 법무법인 어디에 맡겨야 하나?<br>
+            Q5. 등기 신청 일정은 언제부터?
+          </td>
+        </tr>
+        <tr>
+          <td><strong>잔금대출</strong></td>
+          <td>
+            Q6. 중도금→잔금 전환 조건?<br>
+            Q7. DSR 40% 기준 초과 시 어떻게?<br>
+            Q8. 집단대출 은행 선택 기준?<br>
+            Q9. 특례보금자리론 적용 여부?
+          </td>
+        </tr>
+        <tr>
+          <td><strong>하자</strong></td>
+          <td>
+            Q10. 하자담보책임 기간은?<br>
+            Q11. 사전점검에서 발견한 하자, 시공사에 어떻게 청구?<br>
+            Q12. 하자 vs 마감 기준은?<br>
+            Q13. 하자보수가 이뤄지지 않으면?
+          </td>
+        </tr>
+        <tr>
+          <td><strong>분양계약</strong></td>
+          <td>
+            Q14. 입주 지연 손해배상 청구 방법?<br>
+            Q15. 분양사가 설계 변경 시 이의 절차?<br>
+            Q16. 계약 해제 가능한 조건은?
+          </td>
+        </tr>
+        <tr>
+          <td><strong>분양권</strong></td>
+          <td>
+            Q17. 투기과열지구 전매 제한 기간?<br>
+            Q18. 전매 절차는 어떻게?<br>
+            Q19. 분양권 양도세 계산?
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- S12 -->
+  <section id="s12">
+    <h2>12. 신규 페이지 — 집단등기 비용 계산기 (/calculator) <span class="tag new">신규</span></h2>
+
+    <h3>계산기 로직</h3>
+    <div class="callout">
+      <strong>취득세 계산 공식 (2026년 기준)</strong>
+      주택 취득세는 취득가액 기준으로 적용. 법인/개인 구분, 생애최초 여부, 규제지역 여부에 따라 달라짐. 계산기는 일반 개인 기준으로만 제공하고 "실제 세액은 담당 변호사 확인 권장" 안내 필수.
+    </div>
+
+    <table>
+      <thead><tr><th>취득가액 구간</th><th>취득세율</th><th>지방교육세</th><th>농특세</th><th>합계</th></tr></thead>
+      <tbody>
+        <tr><td>6억 이하</td><td>1.0%</td><td>0.1%</td><td>—</td><td><strong>1.1%</strong></td></tr>
+        <tr><td>6억~9억</td><td>1.0%~3.0% (비례)</td><td>0.1%~0.3%</td><td>—</td><td>약 <strong>1.1%~3.3%</strong></td></tr>
+        <tr><td>9억 초과</td><td>3.0%</td><td>0.3%</td><td>0.2%</td><td><strong>3.5%</strong></td></tr>
+        <tr><td>생애최초 (85㎡ 이하)</td><td>0.5%</td><td>—</td><td>—</td><td><strong>최대 200만원 한도</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>등기 수수료 추정</h3>
+    <table>
+      <thead><tr><th>항목</th><th>산정 기준</th><th>집단등기 할인</th></tr></thead>
+      <tbody>
+        <tr><td>법무 보수</td><td>대법원 규칙 기준 (목적가액 비례)</td><td>통상 20~30% 할인</td></tr>
+        <tr><td>등기 신청 수수료</td><td>건당 15,000원 (소유권이전) + 3,000원 (근저당)</td><td>—</td></tr>
+        <tr><td>등기부등본 발급</td><td>건당 1,000~2,000원</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h3>UI 입력 항목</h3>
+    <table>
+      <thead><tr><th>입력 항목</th><th>타입</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td>분양가 (공급가액)</td><td>숫자 (만원 단위)</td><td>취득세 계산 기준</td></tr>
+        <tr><td>주택 규모</td><td>select (85㎡ 이하 / 초과)</td><td>생애최초 한도 적용 여부</td></tr>
+        <tr><td>생애최초 구입 여부</td><td>checkbox</td><td>감면 적용</td></tr>
+        <tr><td>지역</td><td>select (투기과열지구/조정대상/일반)</td><td>전매 제한 안내에 활용</td></tr>
+      </tbody>
+    </table>
+
+    <h3>출력 결과</h3>
+    <table>
+      <thead><tr><th>항목</th><th>표시 방식</th></tr></thead>
+      <tbody>
+        <tr><td>취득세</td><td>X,XXX,XXX원 (굵게 강조)</td></tr>
+        <tr><td>지방교육세</td><td>XXX,XXX원</td></tr>
+        <tr><td>농어촌특별세</td><td>XXX,XXX원 (9억 초과 시)</td></tr>
+        <tr><td>세금 합계</td><td>X,XXX,XXX원 (Primary 박스 강조)</td></tr>
+        <tr><td>등기 수수료 (개인등기)</td><td>약 XXX,XXX원 ~ XXX,XXX원 (범위 표시)</td></tr>
+        <tr><td>등기 수수료 (집단등기)</td><td>약 XXX,XXX원 ~ XXX,XXX원 (집단 할인 적용)</td></tr>
+        <tr><td>집단등기 절감 예상액</td><td><strong>약 XXX,XXX원 절감</strong> (강조 표시)</td></tr>
+      </tbody>
+    </table>
+
+    <p>계산 결과 하단: "집단등기 신청하기" 버튼 (Primary CTA) + "담당 변호사에게 정확한 비용 문의하기" 링크</p>
+  </section>
+
+  <!-- S13 -->
+  <section id="s13">
+    <h2>13. 신규 페이지 — 담당 단지 현황 (/districts)</h2>
+
+    <p>기존 집단소송 전체보기 페이지를 대체. 담당 단지 전체 목록을 카드 그리드로 표시.</p>
+
+    <h3>필터/검색 기능</h3>
+    <ul>
+      <li>상단 검색창: 단지명 텍스트 검색</li>
+      <li>지역 필터: 전체 / 서울 / 인천 / 경기 / 기타</li>
+      <li>상태 필터: 전체 / 모집중 / 진행중 / 완료</li>
+      <li>정렬: 최신순 / 입주예정일순 / 세대수순</li>
+    </ul>
+
+    <h3>단지 상세 모달 (클릭 시)</h3>
+    <table>
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>단지명</td><td>전체 정식 명칭</td></tr>
+        <tr><td>위치</td><td>주소 (시/구/동)</td></tr>
+        <tr><td>총 세대수</td><td>세대 수</td></tr>
+        <tr><td>입주 예정일</td><td>YYYY년 MM월</td></tr>
+        <tr><td>담당 변호사</td><td>이름 + 사진 (있을 경우)</td></tr>
+        <tr><td>현재 신청자</td><td>XX세대 신청 완료</td></tr>
+        <tr><td>상태</td><td>모집중 / 진행중 / 완료</td></tr>
+        <tr><td>CTA</td><td>[집단등기 신청하기] 버튼 → /register?district=XXX</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- S14 -->
+  <section id="s14">
+    <h2>14. 팝업 모달 전환 명세</h2>
+
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-label">기존 팝업</div>
+        <ul>
+          <li>이미지: 차액가맹금 관련 이미지</li>
+          <li>텍스트: 차액가맹금 소송 홍보</li>
+          <li>CTA: "차액가맹금 신청하기 →"</li>
+          <li>기능: 하루동안 안보기 / 닫기</li>
+        </ul>
+      </div>
+      <div class="compare-col new-col">
+        <div class="compare-label">변경 팝업</div>
+        <ul>
+          <li>이미지: 현재 모집중인 단지 대표 이미지</li>
+          <li>텍스트: "[모집중] ○○아파트 집단등기 신청 받습니다"</li>
+          <li>CTA: "집단등기 신청하기 →" → /register</li>
+          <li>기능: 하루동안 안보기 / 닫기 — <strong>동일 유지</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="component-box">
+      <div class="component-title">팝업 모달 컴포넌트 상세</div>
+      <div class="component-grid">
+        <div class="comp-label">크기</div>
+        <div class="comp-val">기존 크기 그대로 유지 (모바일 기준 약 320px 너비)</div>
+        <div class="comp-label">스타일</div>
+        <div class="comp-val">배경 #FFFFFF, border-radius: 12~16px, box-shadow: 0 4px 24px rgba(0,0,0,0.15) — <strong>기존과 동일</strong></div>
+        <div class="comp-label">로고 영역</div>
+        <div class="comp-val">상단 황해 로고 유지</div>
+        <div class="comp-label">부제 텍스트</div>
+        <div class="comp-val">"입주예정자협의회와 함께, 집단등기 비용을 절약하세요."</div>
+        <div class="comp-label">강조 텍스트</div>
+        <div class="comp-val">단지명 + "집단등기를 신청하세요." — 볼드 강조</div>
+        <div class="comp-label">보조 설명</div>
+        <div class="comp-val">"로펌 변호사가 직접 등기 진행 + 잔금대출 은행 협상까지 지원합니다." — #666 소폰트</div>
+        <div class="comp-label">CTA 버튼</div>
+        <div class="comp-val">"집단등기 신청하기 >" — 배경 #2C3E50, 흰 텍스트, 풀너비, border-radius 8~10px</div>
+        <div class="comp-label">하단 안내</div>
+        <div class="comp-val">ⓘ "변호사가 직접 안내해 드립니다 (무료)" — 기존과 동일 스타일</div>
+        <div class="comp-label">쿠키 관리</div>
+        <div class="comp-val">"하루동안 안보기" 클릭 시 쿠키 24시간 설정 — <strong>기존 로직 동일</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S15 -->
+  <section id="s15">
+    <h2>15. 플로팅 버튼 & 공통 요소</h2>
+
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-label">기존 플로팅 요소</div>
+        <ul>
+          <li>카카오 문의하기 버튼 (우측 하단)</li>
+          <li>페이지 상단 이동 버튼 ↑</li>
+        </ul>
+      </div>
+      <div class="compare-col new-col">
+        <div class="compare-label">변경 플로팅 요소</div>
+        <ul>
+          <li><strong>AI 법률 상담 버튼</strong> (새로 추가, 최상단)</li>
+          <li>카카오 문의하기 버튼 (유지)</li>
+          <li>페이지 상단 이동 버튼 ↑ (유지)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="component-box">
+      <div class="component-title">AI 상담 플로팅 버튼 (신규)</div>
+      <div class="component-grid">
+        <div class="comp-label">위치</div>
+        <div class="comp-val">우측 하단, 카카오 버튼 위 8px 간격</div>
+        <div class="comp-label">스타일</div>
+        <div class="comp-val">원형 48px, 배경 #2C3E50, 아이콘: 채팅 말풍선 💬, 흰색</div>
+        <div class="comp-label">클릭 동작</div>
+        <div class="comp-val">/ai-consult 이동 또는 페이지 내 AI 섹션으로 스크롤 + 챗봇 포커스</div>
+        <div class="comp-label">툴팁</div>
+        <div class="comp-val">호버 시 "AI 법률 상담" 텍스트 툴팁 노출</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S16 -->
+  <section id="s16">
+    <h2>16. AI 챗봇 기술 명세</h2>
+
+    <h3>시스템 아키텍처</h3>
+    <div class="flow">
+      <div class="fbox">사용자 입력</div>
+      <div class="farrow">→</div>
+      <div class="fbox">Next.js API Route<br>/api/chat</div>
+      <div class="farrow">→</div>
+      <div class="fbox highlight">OpenAI<br>GPT-4o API</div>
+      <div class="farrow">→</div>
+      <div class="fbox">응답 스트리밍</div>
+      <div class="farrow">→</div>
+      <div class="fbox">챗봇 UI 렌더</div>
+    </div>
+
+    <h3>시스템 프롬프트 설계</h3>
+    <div class="callout">
+      <strong>시스템 프롬프트 구조 (초안)</strong>
+    </div>
+    <table>
+      <thead><tr><th>섹션</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>역할 정의</strong></td>
+          <td>당신은 법무법인 더 에이치 황해의 입주예정자 법률 안내 AI입니다. 신축 아파트 수분양자들이 입주 전후 과정에서 겪는 법률 질문에 답변합니다.</td>
+        </tr>
+        <tr>
+          <td><strong>답변 범위</strong></td>
+          <td>집단등기, 잔금대출, 하자담보책임, 분양계약(입주 지연·변경시공), 분양권 전매, 입예협 운영 6개 카테고리만 답변. 범위 외 질문은 "다른 법률 문제는 본 사무소 담당 변호사께 직접 문의해 주세요"로 안내.</td>
+        </tr>
+        <tr>
+          <td><strong>면책 자동 부가</strong></td>
+          <td>모든 답변 말미에: "위 내용은 일반적인 법률 정보이며, 개별 사안에 대한 법률 자문이 아닙니다. 구체적인 사안은 담당 변호사 확인을 권장합니다."</td>
+        </tr>
+        <tr>
+          <td><strong>변호사 연결 트리거</strong></td>
+          <td>계약해제, 소송, 고소, 분쟁, 강제집행, 처벌, 손해배상 청구 키워드 감지 시 "구체적인 법적 조치는 담당 변호사와 상담을 권장합니다" + 문의 버튼 안내 메시지 추가.</td>
+        </tr>
+        <tr>
+          <td><strong>단지 맞춤화</strong></td>
+          <td>사용자가 단지명 언급 시: "○○ 단지는 저희 담당 단지입니다. 담당 변호사는 XXX 변호사입니다. 직접 상담을 원하시면 [문의하기]를 클릭해 주세요."</td>
+        </tr>
+        <tr>
+          <td><strong>언어 스타일</strong></td>
+          <td>정중하되 친근한 톤. 전문 법률 용어 사용 시 괄호로 쉬운 설명 병기. 이모지 최소한 사용. 답변은 최대 5~6문장, 필요 시 번호 목록 활용.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>지식베이스 (RAG) 구성 — Phase 2 구현</h3>
+    <table>
+      <thead><tr><th>문서</th><th>내용</th><th>포맷</th></tr></thead>
+      <tbody>
+        <tr><td>취득세율표</td><td>구간별 세율 + 지방교육세 + 농특세</td><td>JSON/CSV</td></tr>
+        <tr><td>하자담보책임 기간표</td><td>공동주택관리법 별표에 따른 시설 종류별 기간</td><td>JSON</td></tr>
+        <tr><td>집단등기 절차서</td><td>단계별 필요 서류, 소요 기간, 비용 구조</td><td>Markdown</td></tr>
+        <tr><td>잔금대출 가이드</td><td>중도금 전환 요건, DSR 계산 방법, 집단대출 조건</td><td>Markdown</td></tr>
+        <tr><td>황해 성공사례</td><td>완료 단지 사례 요약 (익명화)</td><td>Markdown</td></tr>
+        <tr><td>관련 법령 요약</td><td>공동주택관리법, 주택법, 분양가상한제 관련 조문</td><td>Markdown</td></tr>
+      </tbody>
+    </table>
+
+    <h3>API 보안 처리</h3>
+    <ul>
+      <li>OpenAI API 키: 서버사이드 환경변수 (<code>OPENAI_API_KEY</code>), 클라이언트 노출 절대 금지</li>
+      <li>Rate Limiting: 1개 IP당 분당 10회 제한 (봇 어뷰징 방지)</li>
+      <li>입력 길이 제한: 최대 500자 (긴 프롬프트 인젝션 방지)</li>
+      <li>로그 저장: 대화 내용 DB 저장 (법률 자문 품질 검토 + 지식베이스 개선용)</li>
+    </ul>
+  </section>
+
+  <!-- S17 -->
+  <section id="s17">
+    <h2>17. URL 구조 및 라우팅 설계</h2>
+
+    <table>
+      <thead><tr><th>URL</th><th>페이지</th><th>기존 URL</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>메인 홈</td><td><code>/</code></td><td>콘텐츠 교체</td></tr>
+        <tr><td><code>/register</code></td><td>집단등기 신청</td><td><code>/lawsuit/franchise</code></td><td>리다이렉트 처리</td></tr>
+        <tr><td><code>/calculator</code></td><td>비용 계산기</td><td>없음</td><td>신규</td></tr>
+        <tr><td><code>/ai-consult</code></td><td>AI 법률 상담 & FAQ</td><td><code>/faq/1</code></td><td>리다이렉트 처리</td></tr>
+        <tr><td><code>/districts</code></td><td>담당 단지 전체 목록</td><td>없음</td><td>신규</td></tr>
+        <tr><td><code>/districts/[id]</code></td><td>단지 상세</td><td>없음</td><td>신규</td></tr>
+        <tr><td><code>/guide/registration</code></td><td>집단등기 절차 가이드</td><td>없음</td><td>신규 (Phase 2)</td></tr>
+        <tr><td><code>/guide/defect</code></td><td>하자담보책임 기간표</td><td>없음</td><td>신규 (Phase 2)</td></tr>
+        <tr><td><code>/api/chat</code></td><td>AI 챗봇 API</td><td>없음</td><td>서버 API</td></tr>
+        <tr><td><code>/api/register</code></td><td>집단등기 신청 폼 API</td><td>없음</td><td>서버 API</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout warn">
+      <strong>⚠️ 리다이렉트 처리 필수</strong>
+      기존 입예협 카페에 이미 공유된 URL이 있을 수 있으므로, 기존 URL에서 새 URL로 301 리다이렉트를 반드시 설정해야 한다.
+    </div>
+  </section>
+
+  <!-- S18 -->
+  <section id="s18">
+    <h2>18. 개발 우선순위 & 스프린트 계획</h2>
+
+    <h3>Priority 정의</h3>
+    <ul>
+      <li><span class="priority p1">P1 필수</span> — 없으면 서비스 불가</li>
+      <li><span class="priority p2">P2 권장</span> — 빠른 시일 내 필요</li>
+      <li><span class="priority p3">P3 선택</span> — 성장기에 추가</li>
+    </ul>
+
+    <table>
+      <thead><tr><th>Sprint</th><th>기간</th><th>작업 항목</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr>
+          <td rowspan="6"><strong>S1<br>1~2주</strong></td>
+          <td rowspan="6">1~2주</td>
+          <td>헤더 텍스트/링크 교체</td>
+          <td><span class="priority p1">P1</span></td>
+        </tr>
+        <tr>
+          <td>히어로 슬라이더 콘텐츠 교체 (이미지/텍스트/뱃지)</td>
+          <td><span class="priority p1">P1</span></td>
+        </tr>
+        <tr>
+          <td>우측 퀵 액션 버튼 교체</td>
+          <td><span class="priority p1">P1</span></td>
+        </tr>
+        <tr>
+          <td>섹션1 카드 (단지 현황) 교체</td>
+          <td><span class="priority p1">P1</span></td>
+        </tr>
+        <tr>
+          <td>팝업 모달 콘텐츠 교체</td>
+          <td><span class="priority p1">P1</span></td>
+        </tr>
+        <tr>
+          <td>집단등기 신청 폼 (/register) 신규 구축</td>
+          <td><span class="priority p1">P1</span></td>
+        </tr>
+        <tr>
+          <td rowspan="5"><strong>S2<br>3~4주</strong></td>
+          <td rowspan="5">3~4주</td>
+          <td>AI 챗봇 섹션 신규 구축 (GPT-4o API + 시스템 프롬프트)</td>
+          <td><span class="priority p1">P1</span></td>
+        </tr>
+        <tr>
+          <td>섹션2 뉴스 탭 교체 + 콘텐츠 등록</td>
+          <td><span class="priority p2">P2</span></td>
+        </tr>
+        <tr>
+          <td>섹션4 미디어 → 가이드 카드 교체</td>
+          <td><span class="priority p2">P2</span></td>
+        </tr>
+        <tr>
+          <td>AI 상담 & FAQ 페이지 (/ai-consult)</td>
+          <td><span class="priority p2">P2</span></td>
+        </tr>
+        <tr>
+          <td>AI 플로팅 버튼 추가</td>
+          <td><span class="priority p2">P2</span></td>
+        </tr>
+        <tr>
+          <td rowspan="4"><strong>S3<br>5~8주</strong></td>
+          <td rowspan="4">5~8주</td>
+          <td>집단등기 비용 계산기 (/calculator)</td>
+          <td><span class="priority p2">P2</span></td>
+        </tr>
+        <tr>
+          <td>담당 단지 전체 목록 페이지 (/districts)</td>
+          <td><span class="priority p2">P2</span></td>
+        </tr>
+        <tr>
+          <td>어드민 대시보드 (신청 건 관리, 단지 CMS)</td>
+          <td><span class="priority p2">P2</span></td>
+        </tr>
+        <tr>
+          <td>신청 완료 후 카카오 알림톡 자동 발송</td>
+          <td><span class="priority p3">P3</span></td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>S4<br>9~12주</strong></td>
+          <td rowspan="3">9~12주</td>
+          <td>RAG 지식베이스 구축 (Supabase pgvector)</td>
+          <td><span class="priority p3">P3</span></td>
+        </tr>
+        <tr>
+          <td>카카오 채널 챗봇 연동</td>
+          <td><span class="priority p3">P3</span></td>
+        </tr>
+        <tr>
+          <td>가이드 콘텐츠 페이지 (/guide/*)</td>
+          <td><span class="priority p3">P3</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Sprint 1 완료 시 배포 가능 기준</strong>
+      헤더 교체 + 슬라이더 콘텐츠 교체 + 신청 폼 구동만 되면 실제 입예협 카페에 링크 배포 가능. 이후 AI 챗봇은 Sprint 2에서 점진적 추가.
+    </div>
+  </section>
+
+  <footer class="doc-footer">
+    <p>법무법인 더 에이치 황해 — classaction 사이트 전환 기획서 v1.0 | 작성: 2026. 03. 03</p>
+    <p>기준 사이트: https://classaction.lawfirmthe-h.com/ (직접 접근·스냅샷·소스 분석 기반)</p>
+  </footer>
+
+</div>
+</body>
+</html>
